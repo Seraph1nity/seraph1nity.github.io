@@ -173,7 +173,7 @@ function loadTexture(src) {
 }
 
 const textures = {
-  pfp: loadTexture("assets/img/pfp.gif"),
+  pfp: loadTexture("assets/img/profiles/nightpfp.gif"),
   armer: loadTexture("assets/img/ARMer.png"),
   proton: loadTexture("assets/img/Proton.png"),
   skidbar: loadTexture('assets/img/skidbar.webp')
