@@ -7,6 +7,7 @@
  *
  * - Seraph1nity
 */
+
 import { ImGui, ImVec2, ImTextureRef, ImGuiImplWeb } from "https://esm.sh/@mori2003/jsimgui@0.9.0";
 
 // data
@@ -17,7 +18,7 @@ const playlist = [
     { name: "anyone can find love (except you)", file: "assets/audio/love.opus", icon: "assets/img/music/love.jpg", author: "hkmori & glitch cat" },
     { name: "running on a rope", file: "assets/audio/running.opus", icon: "assets/img/music/running.jpg", author: "tangermusic & Treb" },
     { name: "somewhere, someday", file: "assets/audio/somewhere.opus", icon: "assets/img/music/somewhere.jpg", author: "tangermusic" },
-    { name: "virtual insanity", file: "assets/audio/vinsanity.opus", icon: "assets/img/music/vinsanity.jpg", author: "hkmori & glitch cat" },
+    { name: "virtual insanity", file: "assets/audio/vinsanity.opus", icon: "assets/img/music/vinsanity.jpg", author: "jamiroquai" },
     { name: "moron", file: "assets/audio/moron.opus", icon: "assets/img/music/moron.jpg", author: "m1v & luvwillow" },
     { name: "a hardstyle christmas", file: "assets/audio/hardstyle.opus", icon: "assets/img/music/hardstyle.jpg", author: "vanity, d3r & m1v" },
 ];
@@ -349,14 +350,33 @@ function drawExtras() {
     }
 
     if (ImGui.TreeNode("quotes")) {
-      ImGui.Text("dm me on discord to add a quote");
-      ImGui.Spacing();
-      const geen = (120 | (153 << 8) | (34 << 16) | (255 << 24)) >>> 0;
-      ImGui.PushStyleColor(ImGui.Col.Text, geen);
-      for (const quote of quotes){ ImGui.TextWrapped("> " + quote);};
-      ImGui.PopStyleColor();
-      ImGui.TreePop();
-  }
+        ImGui.TextDisabled("dm me on discord to add a quote");
+        ImGui.Spacing();
+
+        const geen = (120 | (153 << 8) | (34 << 16) | (255 << 24)) >>> 0;
+
+        const mobile = window.innerWidth < 800;
+
+        ImGui.PushStyleColor(ImGui.Col.Text, geen);
+
+        for (const quote of quotes) {
+            const cleanQuote = quote.replace(/^["']|["']$/g, "");
+
+            ImGui.Indent(8);
+
+            if (mobile) {
+                ImGui.TextWrapped(`“${cleanQuote}”`);
+            } else {
+                ImGui.Text(`“${cleanQuote}”`);
+            }
+
+            ImGui.Unindent(8);
+            ImGui.Spacing();
+        }
+
+        ImGui.PopStyleColor();
+        ImGui.TreePop();
+    }
 
     if (ImGui.TreeNode("subplaces")) {
         ImGui.Text("here are some subplaces of this website with cool stuff:");

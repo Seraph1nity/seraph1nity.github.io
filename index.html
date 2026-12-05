@@ -19,71 +19,219 @@
 
     <!-- setup -->
     <noscript><meta http-equiv="refresh" content="0; url=/noscript.html"></noscript>
+
+    <!--webring shit -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const copyButton = document.getElementById("copy-button");
+
+        if (!copyButton) {
+            console.error("Copy button not found!");
+            return;
+        }
+
+        copyButton.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            const html =
+            `<a href="https://sera.rares.win/" target="_blank" rel="noopener noreferrer">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4OCIgaGVpZ2h0PSIzMSIgdmlld0JveD0iMCAwIDg4IDMxIj4KICA8cmVjdCB3aWR0aD0iODgiIGhlaWdodD0iMzEiIHJ4PSI0IiBmaWxsPSIjMDUwNTA1Ii8+CiAgPGcgdHJhbnNmb3JtLW9yaWdpbj0iMTNweCAxNS41cHgiPgogICAgPHBhdGggZD0iTTEzIDcuNSBMMTUuMSAxMy40IEwyMSAxNS41IEwxNS4xIDE3LjYgTDEzIDIzLjUgTDEwLjkgMTcuNiBMNSAxNS41IEwxMC45IDEzLjQgWiIgZmlsbD0iI2ZmZiI+CiAgICAgIDxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDEzIDE1LjUiIHRvPSIzNjAgMTMgMTUuNSIgZHVyPSIzcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KICAgIDwvcGF0aD4KICA8L2c+CiAgPHRleHQgeD0iMjciIHk9IjIwIiBmaWxsPSIjZjhmOGY4IiBmb250LWZhbWlseT0iRGVqYVZ1IFNhbnMsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIj5zZXJhPC90ZXh0Pgo8L3N2Zz4K" width="88" height="31" alt="Sera">
+            </a>`
+            try {
+                await navigator.clipboard.writeText(html);
+                copyButton.dataset.copied = "true";
+
+                setTimeout(() => {
+                    delete copyButton.dataset.copied;
+                }, 1200);
+            } catch (err) {
+                console.error("Clipboard failed:", err);
+            }
+        });
+    });
+    </script>
+
     <script>
         const hour = new Date().getHours();
         const isNight = hour >= 18 || hour < 8;
         const background = isNight ? "NightlyBg" : "Bg";
-        document.documentElement.style.backgroundImage = `url("assets/img/${background}.png")`;
+        document.documentElement.style.background =
+            `url("assets/img/${background}.png") center / cover no-repeat fixed`;
     </script>
 
     <style>
-    html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
-}
+        html {
+            min-height: 100%;
+            background-color: #000;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
 
-html {
-    background: center / cover no-repeat;
-}
+        body {
+            background: transparent;
+        }
 
-/* Desktop */
-@media (min-width: 769px) {
-    html, body {
-        height: 100%;
-        overflow: hidden;
-    }
+        @media (min-width: 769px) {
+            html, body {
+                height: 100%;
+                overflow: hidden;
+            }
 
-    #imgui-canvas {
-        height: 100dvh;
-        overflow: hidden;
-    }
-}
+            #imgui-canvas {
+                height: 100dvh;
+                overflow: hidden;
+            }
+        }
 
-@media (max-width: 768px) {
-    html, body {
-        height: auto;
-        min-height: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
-    }
+        @media (max-width: 768px) {
+            html, body {
+                height: 100%;
+                min-height: 100%;
+                overflow: hidden;
+            }
 
-    #imgui-canvas {
-        display: block;
-        width: 100%;
-        height: 100dvh;
-        touch-action: pan-y;
-    }
-}
+            #imgui-canvas {
+                display: block;
+                width: 100%;
+                height: 100dvh;
+                touch-action: pan-y;
+            }
+        }
 
-#three-container {
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-}
+        .webring {
+            position: fixed;
+            z-index: 999999;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
 
-#three-container canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-    </style>
+            box-sizing: border-box;
+            padding: 8px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+
+            pointer-events: none;
+        }
+
+        .webring-label {
+            color: white;
+            font: 10px monospace;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 4px black;
+        }
+
+        .webring-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            max-width: 100%;
+            pointer-events: auto;
+        }
+
+        .webring-buttons a {
+            display: block;
+            width: 88px;
+            height: 31px;
+            flex-shrink: 0;
+        }
+
+        .webring-buttons img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .webring-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .webring {
+                bottom: max(8px, env(safe-area-inset-bottom));
+            }
+
+            .webring-buttons {
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                overflow-x: auto;
+                width: 100%;
+                padding: 4px 0;
+            }
+        }
+
+        .webring-copy {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .webring-copy:hover {
+            transform: translateY(-3px);
+        }
+
+        .webring-copy::after {
+            content: "copy html";
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+
+            background: #111;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 5px 9px;
+
+            font: 10px monospace;
+            white-space: nowrap;
+
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .webring-copy:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        </style>
 </head>
 <body>
     <canvas id="imgui-canvas"></canvas>
     <div id="three-container"></div>
-    <script src="./Modules/oneko.js"></script>
+    <!--script src="./Modules/oneko.js"-->
     <script type="module" src="./Modules/main.js"></script>
+
+
+    <footer class="webring">
+        <div class="webring-buttons">
+
+            <a href="https://groovy.req-exe.win/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <img src="https://groovy.req-exe.win/88x31.png"
+                     alt="Groovy"
+                     width="88"
+                     height="31">
+            </a>
+
+            <a class="webring-copy" id="copy-button">
+                <img src="./assets/img/88x31.svg"
+                     alt="hi"
+                     width="88"
+                     height="31">
+            </a>
+
+        </div>
+    </footer>
 </body>
 </html>
