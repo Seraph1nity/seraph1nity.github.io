@@ -360,16 +360,12 @@ function drawExtras() {
         ImGui.PushStyleColor(ImGui.Col.Text, geen);
 
         for (const quote of quotes) {
-            const cleanQuote = quote.replace(/^["']|["']$/g, "");
-
             ImGui.Indent(8);
-
             if (mobile) {
-                ImGui.TextWrapped(`“${cleanQuote}”`);
+                ImGui.TextWrapped(`> ${quote}`);
             } else {
-                ImGui.Text(`“${cleanQuote}”`);
+                ImGui.Text(`> ${quote}`);
             }
-
             ImGui.Unindent(8);
             ImGui.Spacing();
         }
@@ -378,13 +374,11 @@ function drawExtras() {
         ImGui.TreePop();
     }
 
-    if (ImGui.TreeNode("subplaces")) {
+    if (ImGui.TreeNode("toybox")) {
         ImGui.Text("here are some subplaces of this website with cool stuff:");
         ImGui.Spacing();
-        inline(["> Sera's linux runner", "./linux.html"]);
         inline(["> Conway's game of life", "./life.html"]);
         inline(["> Sera's fumo viewer", "./byte.html"]);
-
         ImGui.TreePop();
     }
 
@@ -434,6 +428,42 @@ function drawMusicPlayer() {
     }
 }
 
+function hahafunnybuttons() {
+  const stamps = document.querySelectorAll("#webring-buttons *");
+
+  for (const stamp of stamps) {
+    const content = stamp;
+
+    stamp.addEventListener("mouseenter", () => {
+      stamp.classList.add("hovered");
+    });
+
+    stamp.addEventListener("mouseleave", () => {
+      stamp.classList.remove("hovered");
+      content.style.transform = "";
+      content.style.filter = "none";
+    });
+
+    stamp.addEventListener("mousemove", (e) => {
+      if (!stamp.classList.contains("hovered")) return;
+
+      const rect = stamp.getBoundingClientRect();
+
+      const xoff = ((e.clientX - rect.left - rect.width / 2) / rect.width) * 2;
+      const yoff = ((e.clientY - rect.top - rect.height / 2) / rect.height) * 2;
+
+      const angle = Math.hypot(xoff, yoff) * 30;
+
+      content.style.transform =
+        `translate3d(0, 0, 30px) rotate3d(${-yoff}, ${xoff}, 0, ${angle}deg)`;
+
+      content.style.filter =
+        `brightness(${1 - yoff / 4 - xoff / 4})`;
+    });
+  }
+}
+
+
 // render
 function render() {
   ImGuiImplWeb.BeginRender();
@@ -453,3 +483,4 @@ function render() {
 fetchWeather();
 setInterval(fetchWeather, 10 * 60 * 1000);
 requestAnimationFrame(render);
+hahafunnybuttons()
