@@ -378,7 +378,6 @@ function drawExtras() {
         ImGui.Text("here are some subplaces of this website with cool stuff:");
         ImGui.Spacing();
         inline(["> Conway's game of life", "./life.html"]);
-        inline(["> Sera's fumo viewer", "./byte.html"]);
         ImGui.TreePop();
     }
 
