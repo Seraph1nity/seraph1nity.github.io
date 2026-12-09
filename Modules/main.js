@@ -334,7 +334,7 @@ function drawLinks() {
 }
 
 function drawContact() {
-    inline("email:", ["seraphinity@national.shitposting.agency", "mailto:seraphinity@national.shitposting.agency"]);
+    inline("email:", ["root@sera.win", "mailto:root@sera.win"]);
     inline("discord:", ["@seraphinity_.", "https://discord.com/users/1457638696173178882"]);
     inline("matrix:", ["seraphinity:matrix.org","https://matrix.to/#/@seraphinity:matrix.org"]);
     inline("PGP key:", ["public key here", "./assets/misc/PGP.asc"])
