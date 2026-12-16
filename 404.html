@@ -23,7 +23,7 @@
         const hour = new Date().getHours();
         const isNight = hour >= 18 || hour < 8;
         const background = isNight ? "NightlyBg" : "Bg";
-        document.documentElement.style.backgroundImage = `url("assets/img/${background}.png")`;
+        document.documentElement.style.backgroundImage = `url("https://sera.win/assets/img/${background}.png")`;
     </script>
 
     <style>
@@ -64,7 +64,7 @@
         ImGuiImplWeb.LoadTexture(texture.img, { id: texture.id });
         texture.loaded = true;
     };
-    texture.img.src = "./assets/img/404.png";
+    texture.img.src = "https://sera.win/assets/img/404.png";
     function render() {
         ImGuiImplWeb.BeginRender();
         const size = ImGui.GetIO().DisplaySize;
